@@ -81,7 +81,7 @@ body {
 }
 
 body.homeBody {
-    background: #5F1B19;
+    background: var(--home-undertone, #000000);
 }
 
 
@@ -473,7 +473,7 @@ span.menu-trigger:hover::after {
 }
 
 .menuOverlay.homeOverlay {
-  background-color: rgba(95, 27, 25, 0.92);
+  background-color: var(--home-undertone-overlay, rgba(0, 0, 0, 0.92));
 }
 
 .menuOverlay.pageOverlay {

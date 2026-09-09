@@ -8,6 +8,7 @@ import ContactOverlay from "../components/ContactOverlay";
 import { WorkModeProvider } from "../components/WorkModeContext";
 import HomeChecker from "../components/HomeChecker";
 import { getAllPagesData, getHomeSEOData, getSiteSettings } from "../../../sanity/schemas/sanity-utils";
+import { resolveHomeUndertone } from "../lib/homeUndertone";
 import { Analytics } from "@vercel/analytics/next"
 
 const META_PIXEL_ID = "1250437307179904";
@@ -37,6 +38,13 @@ export async function generateMetadata() {
       apple: '/apple-touch-icon.png',
     },
     keywords: seoData?.keywords?.length > 0 ? seoData.keywords : DEFAULT_KEYWORDS
+  };
+}
+
+export async function generateViewport() {
+  const seoData = await getHomeSEOData();
+  return {
+    themeColor: resolveHomeUndertone(seoData?.homeUndertone),
   };
 }
 

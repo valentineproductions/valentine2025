@@ -12,6 +12,7 @@ export async function getHomePage() {
         alt
       },
       navLogoSize,
+      homeUndertone,
       companyName,
       companyIcon{
         asset->{
@@ -41,7 +42,6 @@ export async function getHomePage() {
         },
         alt
       },
-      backgroundColor,
       homeVideo1{
         asset->{
           _id,
@@ -362,12 +362,14 @@ export async function getHomeSEOData() {
     groq`*[_type == "homepage"][0] {
       keywords,
       seoTitle,
-      seoDescription
+      seoDescription,
+      homeUndertone
     }`
   ).then(data => ({
     keywords: data?.keywords || [],
     seoTitle: data?.seoTitle || null,
-    seoDescription: data?.seoDescription || null
+    seoDescription: data?.seoDescription || null,
+    homeUndertone: data?.homeUndertone || null
   }));
 }
 
@@ -589,6 +591,7 @@ export async function getLegalBySlug(slug) {
             alt
           },
           navLogoSize,
+          homeUndertone,
           pageNote->{...},
           companyName,
           companyIcon{
@@ -611,7 +614,6 @@ export async function getLegalBySlug(slug) {
           showLogoSlogan,
           "logoSlogan": logoSlogan.asset->url,
           "logoSloganAlt": logoSlogan.alt,
-          backgroundColor,
           homeVideo1{
             asset->{
               _id,

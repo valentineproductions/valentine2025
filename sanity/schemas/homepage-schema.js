@@ -56,6 +56,14 @@ const homepage = {
       group: 'general',
     },
     {
+      name: 'homeUndertone',
+      title: 'Home Undertone',
+      type: 'string',
+      description:
+        'Hex color for the homepage background, mobile menu overlay, and Safari toolbar (e.g., #000000). Leave empty to use black.',
+      group: 'general',
+    },
+    {
       name: 'companyName',
       title: 'Company Name',
       type: 'string',
@@ -164,13 +172,6 @@ const homepage = {
           type: 'string',
         },
       ],
-      group: 'hero',
-    },
-    {
-      name: 'backgroundColor',
-      title: 'Background Color',
-      type: 'string',
-      description: 'Optional background color for the homepage (e.g., #f0f0f0).',
       group: 'hero',
     },
     {
