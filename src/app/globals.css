@@ -552,6 +552,10 @@ header.navBar.homeNavBar + main {
   /* position: relative; - commented out in the second rule */
 }
 
+.approachSection.five {
+  overflow: visible;
+}
+
 .SloganContainerVideo {
   display: flex;
   flex-direction: column;
@@ -793,6 +797,7 @@ header.navBar.homeNavBar a, .homeBody .menu-trigger, section.sloganVideo h2, .se
     max-width: calc(100% / var(--logo-cols-desktop, 5));
     padding: 0 8px;
     overflow: visible;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
 }
 
 .partner-logo-image {
@@ -806,7 +811,7 @@ header.navBar.homeNavBar a, .homeBody .menu-trigger, section.sloganVideo h2, .se
     object-position: center;
     transform: scale(var(--logo-scale, 1));
     transform-origin: center center;
-    filter: brightness(0) invert(1) drop-shadow(0px 2px 8px rgba(0, 0, 0, 0.35));
+    filter: brightness(0) invert(1);
 }
 
 .logos-image {
