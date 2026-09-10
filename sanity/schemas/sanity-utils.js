@@ -641,9 +641,27 @@ export async function getLegalBySlug(slug) {
           opText4,
           approachTitle,
           aDescription,
+          partnerLogos[]{
+            _key,
+            title,
+            scaleMode,
+            scaleAmount,
+            logoImage{
+              asset->{
+                _id,
+                url,
+                metadata { dimensions { width, height } }
+              }
+            }
+          },
+          logoColsMobile,
+          logoColsTablet,
+          logoColsDesktop,
+          logoContainerSize,
+          logoRowGap,
           seoTitle,
           "logosImageDesktop": logosImageDesktop.asset->url,
-"logosImageMobile": logosImageMobile.asset->url,
+          "logosImageMobile": logosImageMobile.asset->url,
           seoDescription,
           keywords
         },

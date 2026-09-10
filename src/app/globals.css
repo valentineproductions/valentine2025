@@ -621,6 +621,17 @@ header.navBar.homeNavBar + main {
   object-fit: cover; 
   z-index: -2; /* Place behind frame and text */
   touch-action: none;
+  pointer-events: none;
+}
+
+.videos::-webkit-media-controls,
+.videos::-webkit-media-controls-enclosure,
+.videos::-webkit-media-controls-start-playback-button,
+.videos::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Frame v1 */
@@ -752,7 +763,50 @@ header.navBar.homeNavBar a, .homeBody .menu-trigger, section.sloganVideo h2, .se
     justify-content: center; /* Center the images horizontally */
     align-items: center; /* Center the images vertically */
     width: 80%;
-    margin: 20px auto 10px auto;
+    max-width: var(--logo-container-max, 778px);
+    margin: 0 auto 10px auto;
+    padding-top: var(--logo-row-gap, 50px);
+    overflow: visible;
+}
+
+.partner-logos-container {
+    display: block;
+    overflow: visible;
+}
+
+.partner-logos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow: visible;
+    row-gap: var(--logo-row-gap, 50px);
+}
+
+.partner-logo-cell {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 calc(100% / var(--logo-cols-desktop, 5));
+    max-width: calc(100% / var(--logo-cols-desktop, 5));
+    padding: 0 8px;
+    overflow: visible;
+}
+
+.partner-logo-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 90%;
+    max-height: 42px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+    transform: scale(var(--logo-scale, 1));
+    transform-origin: center center;
+    filter: brightness(0) invert(1) drop-shadow(0px 2px 8px rgba(0, 0, 0, 0.35));
 }
 
 .logos-image {
@@ -773,8 +827,21 @@ header.navBar.homeNavBar a, .homeBody .menu-trigger, section.sloganVideo h2, .se
 /* Media Query to switch between images */
 @media (max-width: 575px) {
     .logos-image-container {
-      margin-top: 30px;
+      width: 80%;
+      max-width: none;
+      margin-top: 0;
       margin-bottom: 30px;
+      padding-top: var(--logo-row-gap, 50px);
+    }
+
+    .partner-logo-cell {
+        flex-basis: calc(100% / var(--logo-cols-mobile, 3));
+        max-width: calc(100% / var(--logo-cols-mobile, 3));
+        padding: 0 4px;
+    }
+
+    .partner-logo-image {
+        max-height: 32px;
     }
 
     /* Show the mobile image and hide the desktop one on small screens */
@@ -784,6 +851,13 @@ header.navBar.homeNavBar a, .homeBody .menu-trigger, section.sloganVideo h2, .se
 
     .logos-image.desktop-logos {
         display: none;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 1023px) {
+    .partner-logo-cell {
+        flex-basis: calc(100% / var(--logo-cols-tablet, 4));
+        max-width: calc(100% / var(--logo-cols-tablet, 4));
     }
 }
 

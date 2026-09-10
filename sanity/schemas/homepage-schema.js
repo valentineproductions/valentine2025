@@ -352,25 +352,151 @@ const homepage = {
       group: 'approach',
     },
     {
-  name: 'logosImageDesktop',
-  title: 'Logos Image (Desktop)',
-  type: 'image',
-  description: 'Desktop-specific image for the logos section.',
-  options: {
-    hotspot: true, // You can enable hotspot for better cropping control
-  },
-  group: 'approach',
-},
-{
-  name: 'logosImageMobile',
-  title: 'Logos Image (Mobile)',
-  type: 'image',
-  description: 'Mobile-specific image for the logos section.',
-  options: {
-    hotspot: true,
-  },
-  group: 'approach',
-},
+      name: 'partnerLogos',
+      title: 'Partner Logos',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          fieldsets: [
+            {
+              name: 'scale',
+              title: 'Size',
+              options: { columns: 2 },
+            },
+          ],
+          fields: [
+            {
+              name: 'title',
+              title: 'Title',
+              type: 'string',
+              description: 'Brand name used for accessible alt text and SEO.',
+            },
+            {
+              name: 'logoImage',
+              title: 'Logo Image',
+              type: 'image',
+              options: { hotspot: true },
+              description: 'Transparent PNG. Use black source artwork; the site converts it to white.',
+            },
+            {
+              name: 'scaleMode',
+              title: 'Scale',
+              type: 'string',
+              fieldset: 'scale',
+              options: {
+                list: [
+                  { title: 'None', value: 'none' },
+                  { title: 'Enlarge', value: 'enlarge' },
+                  { title: 'Reduce', value: 'reduce' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'none',
+              description: 'None keeps the original size.',
+            },
+            {
+              name: 'scaleAmount',
+              title: 'Amount (×)',
+              type: 'number',
+              fieldset: 'scale',
+              description:
+                'Enlarge multiplies (2 = twice as big). Reduce divides (1.3 = slightly smaller). Use values above 1 for Reduce — 0.3 becomes 1÷0.3 and looks larger.',
+              hidden: ({ parent }) => !parent?.scaleMode || parent.scaleMode === 'none',
+              validation: (Rule) => Rule.min(0.1),
+            },
+          ],
+          preview: {
+            select: { title: 'title', media: 'logoImage' },
+          },
+        },
+      ],
+      description: 'Individual partner logos. Replaces the old desktop and mobile logo sheets.',
+      group: 'approach',
+    },
+    {
+      name: 'logoColsMobile',
+      title: 'Mobile Columns',
+      type: 'number',
+      options: {
+        list: [
+          { title: '2', value: 2 },
+          { title: '3', value: 3 },
+          { title: '4', value: 4 },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 3,
+      description: 'Columns at 575px and below.',
+      group: 'approach',
+    },
+    {
+      name: 'logoColsTablet',
+      title: 'Tablet Columns',
+      type: 'number',
+      options: {
+        list: [
+          { title: '4', value: 4 },
+          { title: '5', value: 5 },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 4,
+      description: 'Columns from 576px to 1023px.',
+      group: 'approach',
+    },
+    {
+      name: 'logoColsDesktop',
+      title: 'Desktop Columns',
+      type: 'number',
+      options: {
+        list: [
+          { title: '3', value: 3 },
+          { title: '4', value: 4 },
+          { title: '5', value: 5 },
+          { title: '6', value: 6 },
+          { title: '7', value: 7 },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 5,
+      description: 'Columns at 1024px and above.',
+      group: 'approach',
+    },
+    {
+      name: 'logoContainerSize',
+      title: 'Container Max-Width',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Standard', value: 'standard' },
+          { title: 'Large', value: 'large' },
+          { title: 'X-Large', value: 'xlarge' },
+        ],
+      },
+      initialValue: 'standard',
+      description: 'Standard ~778px, Large ~1000px, X-Large ~1200px. Desktop only; mobile uses a percentage width.',
+      group: 'approach',
+    },
+    {
+      name: 'logoRowGap',
+      title: 'Vertical Row Gap',
+      type: 'number',
+      options: {
+        list: [
+          { title: '50', value: 50 },
+          { title: '100', value: 100 },
+          { title: '150', value: 150 },
+          { title: '200', value: 200 },
+          { title: '250', value: 250 },
+          { title: '300', value: 300 },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 50,
+      description: 'Space between logo rows, in pixels. Same value on mobile and desktop.',
+      group: 'approach',
+    },
     // SEO Group (Example - Add more SEO fields as needed)
     {
       name: 'seoTitle',
