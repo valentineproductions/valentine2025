@@ -22,22 +22,43 @@ const DEFAULT_KEYWORDS = [
 ];
 const DEFAULT_TITLE = "Valentine Global";
 const DEFAULT_DESCRIPTION = "Where Vision Meets Execution";
+const SITE_URL = "https://valentine.global";
+const SHARE_IMAGE = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 1200,
+  alt: "Valentine",
+  type: "image/png",
+};
 
 export async function generateMetadata() {
   const seoData = await getHomeSEOData();
-  // console.log("SEO Data:", seoData);
+  const title = seoData.seoTitle || DEFAULT_TITLE;
+  const description = seoData.seoDescription || DEFAULT_DESCRIPTION;
   return {
-    title: seoData.seoTitle || DEFAULT_TITLE,
-    siteName: "Valentine Global",
-    description: seoData.seoDescription || DEFAULT_DESCRIPTION,
-    url: "https://valentine.global",
-    locale: "en_US",
-    type: "website",
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
     icons: {
       icon: '/favicon.ico',
       apple: '/apple-touch-icon.png',
     },
-    keywords: seoData?.keywords?.length > 0 ? seoData.keywords : DEFAULT_KEYWORDS
+    keywords: seoData?.keywords?.length > 0 ? seoData.keywords : DEFAULT_KEYWORDS,
+    openGraph: {
+      title,
+      description,
+      url: SITE_URL,
+      siteName: "Valentine Global",
+      locale: "en_US",
+      type: "website",
+      images: [SHARE_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [SHARE_IMAGE.url],
+    },
   };
 }
 
