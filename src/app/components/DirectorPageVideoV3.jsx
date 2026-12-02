@@ -8,6 +8,7 @@ import { defaultPortableTextComponents } from '@/app/lib/portableTextConfig';
 import { useDirectorSwipeEnabled } from '@/app/lib/useDirectorSwipeEnabled';
 import DirectorProfilePlayCursor from '@/app/components/DirectorProfilePlayCursor';
 import DirectorNavigateTransition from '@/app/components/DirectorNavigateTransition';
+import { directorPath } from '@/app/lib/directorSlugs';
 import {
   getDirectorPageClipUrl,
   getProfileProjectBackgroundUrl,
@@ -356,7 +357,7 @@ export default function DirectorPageVideoV3({ member }) {
   const currentItem = items[activeIndex];
   const currentProjectHref =
     currentItem?.projectSlug && member?.slug
-      ? `/directors/${member.slug}/${currentItem.projectSlug}`
+      ? directorPath(member.slug, currentItem.projectSlug)
       : null;
   const hasBio = member?.bio && member.bio.length > 0;
   const normalizedBio = useMemo(() => normalizeBioPortableText(member?.bio), [member?.bio]);
@@ -527,9 +528,9 @@ export default function DirectorPageVideoV3({ member }) {
       <div className={styles.centerBar}>
         <div className={styles.directorInfo}>
           <div className={`${styles.directorInfoLine} ${styles.directorInfoLineAnimate}`}>
-            <span className={`${styles.directorName} ${styles.cursorDefault}`}>
+            <h1 className={`${styles.directorName} ${styles.cursorDefault}`}>
               {member?.fullName}
-            </span>
+            </h1>
             {(currentItem?.name?.trim() || currentProjectHref) ? (
               <>
                 {' '}

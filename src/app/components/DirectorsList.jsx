@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styles from './DirectorsList.module.css';
 import { categoryToSlug } from '@/app/utils/categoryUtils';
+import { directorPath } from '@/app/lib/directorSlugs';
 
 export default function DirectorsList({ directors }) {
   if (!directors || directors.length === 0) {
@@ -24,7 +25,7 @@ export default function DirectorsList({ directors }) {
     <div className={styles.directorsList}>
       <div className={styles.container}>
         {directors.map((director) => {
-          const directorUrl = `/directors/${director.slug}`;
+          const directorUrl = directorPath(director.slug);
           
           return (
             <div key={director._id} className={styles.directorRow}>

@@ -2,6 +2,10 @@
 
 import styles from './HomeFooter.module.css';
 
+function isEmailAddress(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
 export default function HomeFooter({ homePageData }) {
   const leftText = (homePageData?.locations || '').trim();
   const email = homePageData?.email;
@@ -13,7 +17,11 @@ export default function HomeFooter({ homePageData }) {
       {leftText && <div className={styles.left}>{leftText}</div>}
       {email && (
         <div className={styles.right}>
-          <a href={`mailto:${email}`}>{email}</a>
+          {isEmailAddress(String(email).trim()) ? (
+            <a href={`mailto:${String(email).trim()}`}>{email}</a>
+          ) : (
+            email
+          )}
         </div>
       )}
     </div>

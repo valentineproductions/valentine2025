@@ -23,6 +23,7 @@ const SloganSection = ({ homePageData }) => {
             width={700}
             height={140}
             quality={100}
+            priority
             className="logo-slogan-image"
           />
         ) : (

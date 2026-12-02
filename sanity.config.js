@@ -2,6 +2,7 @@ import {defineConfig} from 'sanity'
 import React from 'react';
 import deskStructure from './sanity/deskStructure'
 import schemas from './sanity/schemas'; //Barrel file
+import FileSizeInput from './sanity/components/FileSizeInput';
 
 const singletonTypes = ['siteSettings'];
 const singletonActions = new Set(['publish', 'discardChanges', 'restore']);
@@ -71,6 +72,11 @@ const config = defineConfig({
         components: {
             navbar: DatasetBadgeNavbar
         }
+    },
+    form: {
+        components: {
+            input: FileSizeInput,
+        },
     },
     schema: {
         types: schemas

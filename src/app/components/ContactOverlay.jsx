@@ -27,6 +27,8 @@ export default function ContactOverlay() {
     pathname === '/directors' || pathname?.startsWith?.('/directors/');
   const isWorkPage = pathname === '/work';
   const isHomePage = pathname === '/' || pathname === '';
+  const hideContactOnMobile =
+    pathname === '/information' || pathname === '/careers' || pathname?.startsWith?.('/careers/');
 
   const handleClose = useCallback(() => setClosing(true), []);
   const handleOpen = useCallback(() => {
@@ -138,7 +140,7 @@ export default function ContactOverlay() {
     <>
       {showContactBar ? (
         <div
-          className={`${styles.contactBar} ${styles.contactBarEnter}${isDirectorsPage ? ` ${styles.contactBarLight}` : ''}`}
+          className={`${styles.contactBar} ${styles.contactBarEnter}${isDirectorsPage ? ` ${styles.contactBarLight}` : ''}${hideContactOnMobile ? ` ${styles.hideOnMobile}` : ''}`}
         >
           <button
             type="button"

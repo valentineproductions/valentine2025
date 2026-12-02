@@ -1,5 +1,6 @@
 import { createClient, groq } from "next-sanity"
 import clientConfig from "./../config/client-config"
+import { directorSlugCandidates } from "../../src/app/lib/directorSlugs"
 
 export async function getHomePage() {
   return createClient(clientConfig).fetch(
@@ -382,8 +383,9 @@ export async function getSiteSettings() {
 }
 
 export async function getTeamMemberBySlug(slug) {
+  const slugs = directorSlugCandidates(slug);
   return createClient(clientConfig).fetch(
-    groq`*[_type == "teamMember" && slug.current == $slug][0]{
+    groq`*[_type == "teamMember" && slug.current in $slugs][0]{
       _id,
       fullName,
       "slug": slug.current,
@@ -412,7 +414,31 @@ export async function getTeamMemberBySlug(slug) {
         }
       },
     }`,
+    { slugs }
+  );
+}
+
+export async function getJobPostingBySlug(slug) {
+  return createClient(clientConfig).fetch(
+    groq`*[_type == "jobPosting" && slug.current == $slug][0]{
+      positionTitle,
+      "slug": slug.current,
+      location,
+      "descriptionText": pt::text(description)
+    }`,
     { slug }
+  );
+}
+
+export async function getSitemapEntries() {
+  return createClient(clientConfig).fetch(
+    groq`{
+      "directors": *[_type == "teamMember" && defined(slug.current)]{
+        "slug": slug.current,
+        "projects": profileProjects[defined(slug.current)].slug.current
+      },
+      "jobs": *[_type == "jobPosting" && Listed != false && defined(slug.current)].slug.current
+    }`
   );
 }
 

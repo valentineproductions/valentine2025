@@ -74,8 +74,24 @@ export default function InformationV2() {
   const hasMoreItems = hasNonEmptyPortableText(info.moreInfoItems);
   const showMoreSection = hasMoreTitle || hasMoreItems;
 
+  const aboutJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'Information',
+    url: 'https://valentine.global/information',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'Valentine Global',
+      url: 'https://valentine.global/',
+    },
+  };
+
   return (
     <div className={styles.container}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+      />
       {/* Background V overlay */}
       {info.backgroundImage?.asset?.url && (
         <div className={styles.background} style={{ opacity: bgOpacity }}>

@@ -222,6 +222,9 @@
 .directorName {
   font-family: 'Marjorie', serif;
   font-weight: 400;
+  font-size: inherit;
+  line-height: inherit;
+  display: inline;
 }
 
 .projectName {

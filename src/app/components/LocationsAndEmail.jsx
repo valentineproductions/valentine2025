@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './LocationsAndEmail.module.css';
 
+function isEmailAddress(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
 export default function LocationsAndEmail({ locations, email }) {
   const hasLocations = locations?.trim();
   const hasEmail = email?.trim();
@@ -41,7 +45,11 @@ export default function LocationsAndEmail({ locations, email }) {
       )}
       {hasEmail && (
         <div className={styles.email}>
-          <a href={`mailto:${email.trim()}`}>{email.trim()}</a>
+          {isEmailAddress(email.trim()) ? (
+            <a href={`mailto:${email.trim()}`}>{email.trim()}</a>
+          ) : (
+            email.trim()
+          )}
         </div>
       )}
     </div>

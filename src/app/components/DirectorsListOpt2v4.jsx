@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { categoryToSlug } from '@/app/utils/categoryUtils';
+import { directorPath } from '@/app/lib/directorSlugs';
 import styles from './DirectorsListOpt2v4.module.css';
 
 export default function DirectorsListOpt2v4({ directors, preserveCase = false }) {
@@ -24,7 +25,7 @@ export default function DirectorsListOpt2v4({ directors, preserveCase = false })
     <div className={styles.directorsList}>
       <div className={styles.container}>
         {directors.map((director) => {
-          const directorUrl = `/directors/${director.slug}`;
+          const directorUrl = directorPath(director.slug);
           
           return (
             <div key={director._id} className={styles.directorColumn}>

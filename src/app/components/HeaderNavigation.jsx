@@ -14,10 +14,13 @@ export default function HeaderNavigation() { // Default empty array
     
     const pathname = usePathname();
     const workChrome = useWorkPageChrome();
+    const [isMobile, setIsMobile] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
     // console.log("Current PATH :", pathname); // To check the current page
     const isHomePage = pathname === '/';
     const isDirectorsPage = pathname === '/directors' || pathname?.startsWith?.('/directors/');
     const isWorkPage = pathname === '/work';
+    const isInfoOrCareers = pathname === '/information' || pathname?.startsWith?.('/careers');
     const headerClasses = [
         'navBar',
         isHomePage ? 'homeNavBar' : '',
@@ -25,9 +28,8 @@ export default function HeaderNavigation() { // Default empty array
         isWorkPage ? 'workNavBar' : '',
         isWorkPage && workChrome?.workNavHidden ? 'workNavHidden' : '',
         isWorkPage && workChrome?.workNavStillsLight ? 'workNavStillsLight' : '',
+        menuOpen && isInfoOrCareers ? 'menuContrastOpen' : '',
     ].filter(Boolean).join(' ');
-    const [isMobile, setIsMobile] = useState(false);
-    const [menuOpen, setMenuOpen] = useState(false);
     const { allData } = useAppContext();
     const pages = allData?.pages || []; // Access the 'pages' array
     const showCareersInNav = allData?.careersPage?.showInNav !== false;

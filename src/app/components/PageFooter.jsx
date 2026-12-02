@@ -2,11 +2,11 @@
 
 import styles from './PageFooter.module.css';
 
-export default function PageFooter({ pageNote }) {
+export default function PageFooter({ pageNote, clearContact = false }) {
   if (!pageNote) return null;
 
   return (
-    <footer className={styles.footer}>
+    <footer className={`${styles.footer}${clearContact ? ` ${styles.clearContact}` : ''}`}>
       <div className={styles.pageNote}>
         <div className={styles.leftSide}>
           {(pageNote.workTitle || pageNote.workDescription) && (
@@ -51,11 +51,12 @@ export default function PageFooter({ pageNote }) {
                   const target = !isEmail && link.openNewTab ? '_blank' : undefined;
                   const rel = !isEmail && link.openNewTab ? 'noopener noreferrer' : undefined;
                   const key = link._key || `${link.linkUrl || ''}-${link.linkTitle || ''}-${index}`;
+                  const isSocial = /instagram\.com|linkedin\.com/i.test(String(link.linkUrl || ''));
                   return (
                     <span key={key} className={styles.contactItem}>
                       <a
                         href={href}
-                        className={styles.contactLink}
+                        className={isSocial ? `${styles.contactLink} ${styles.contactLinkDark}` : styles.contactLink}
                         target={target}
                         rel={rel}
                       >

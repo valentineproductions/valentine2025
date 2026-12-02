@@ -9,6 +9,7 @@ import { WorkModeProvider } from "../components/WorkModeContext";
 import HomeChecker from "../components/HomeChecker";
 import { getAllPagesData, getHomeSEOData, getSiteSettings } from "../../../sanity/schemas/sanity-utils";
 import { resolveHomeUndertone } from "../lib/homeUndertone";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "../lib/siteMetadata";
 import { Analytics } from "@vercel/analytics/next"
 
 const META_PIXEL_ID = "1250437307179904";
@@ -20,45 +21,21 @@ const DEFAULT_KEYWORDS = [
   "design",
   "valentine global"
 ];
-const DEFAULT_TITLE = "Valentine Global";
-const DEFAULT_DESCRIPTION = "Where Vision Meets Execution";
-const SITE_URL = "https://valentine.global";
-const SHARE_IMAGE = {
-  url: "/og-image.png",
-  width: 1200,
-  height: 1200,
-  alt: "Valentine",
-  type: "image/png",
-};
 
 export async function generateMetadata() {
   const seoData = await getHomeSEOData();
-  const title = seoData.seoTitle || DEFAULT_TITLE;
-  const description = seoData.seoDescription || DEFAULT_DESCRIPTION;
   return {
-    metadataBase: new URL(SITE_URL),
-    title,
-    description,
+    metadataBase: new URL("https://valentine.global"),
+    ...pageMetadata({
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      path: "/",
+    }),
     icons: {
       icon: '/favicon.ico',
       apple: '/apple-touch-icon.png',
     },
     keywords: seoData?.keywords?.length > 0 ? seoData.keywords : DEFAULT_KEYWORDS,
-    openGraph: {
-      title,
-      description,
-      url: SITE_URL,
-      siteName: "Valentine Global",
-      locale: "en_US",
-      type: "website",
-      images: [SHARE_IMAGE],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [SHARE_IMAGE.url],
-    },
   };
 }
 

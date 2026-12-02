@@ -2,6 +2,7 @@
 
 import { use } from 'react';
 import { useAppContext } from '@/app/components/AppContext';
+import { directorPath, sameDirectorSlug } from '@/app/lib/directorSlugs';
 import DirectorProjectVideoPlayer from '@/app/components/DirectorProjectVideoPlayer';
 import styles from './page.module.css';
 
@@ -13,7 +14,7 @@ export default function DirectorProjectVideoPage({ params }) {
 
   const member = allData?.pages
     ?.find((page) => page.slug === 'directors')
-    ?.teamMembers?.find((m) => m.slug === directorSlug);
+    ?.teamMembers?.find((m) => sameDirectorSlug(m.slug, directorSlug));
 
   const slugKey = String(projectSlug || '')
     .toLowerCase()
@@ -39,7 +40,7 @@ export default function DirectorProjectVideoPage({ params }) {
     );
   }
 
-  const directorProfileHref = `/directors/${directorSlug}`;
+  const directorProfileHref = directorPath(member.slug || directorSlug);
   const pages = allData?.pages || [];
   const logo = pages[0]?.pageCompanyLogoWhite || pages[0]?.pageCompanyLogo;
 

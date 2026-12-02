@@ -4,11 +4,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styles from './TeamMemberCard.module.css';
 import { categoryToSlug } from '@/app/utils/categoryUtils';
+import { directorPath } from '@/app/lib/directorSlugs';
 
 export default function TeamMemberCard({ member }) {
   if (!member || !member.slug) return null;
 
-  const memberUrl = `/directors/${member.slug}`;
+  const memberUrl = directorPath(member.slug);
 
   // Format name to title case (first letter of each word uppercase, rest lowercase)
   const formatName = (name) => {

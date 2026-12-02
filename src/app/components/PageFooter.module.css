@@ -123,6 +123,10 @@
   text-decoration: underline;
 }
 
+.contactLink.contactLinkDark {
+  color: rgb(95, 27, 25);
+}
+
 .connectInline {
   text-transform: uppercase;
   font-size: 12px;
@@ -198,6 +202,18 @@
 
   .footer {
     padding: 20px 10px;
+  }
+}
+
+@media (min-width: 576px) {
+  .clearContact {
+    padding-bottom: 4.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .clearContact {
+    padding-bottom: 6.5rem;
   }
 }
 

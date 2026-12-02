@@ -489,6 +489,43 @@ span.menu-trigger:hover::after {
   pointer-events: auto;
 }
 
+/* Information and Careers: open mobile menu needs light type on the dark overlay */
+.navBar.menuContrastOpen .homeNavLink,
+.navBar.menuContrastOpen a,
+.navBar.menuContrastOpen button.homeNavLink,
+.navBar.menuContrastOpen span.menu-trigger {
+  color: #fff;
+}
+
+.navBar.menuContrastOpen .homeNavLink::after,
+.navBar.menuContrastOpen a::after,
+.navBar.menuContrastOpen button.homeNavLink::after,
+.navBar.menuContrastOpen span.menu-trigger::after {
+  background-color: #fff;
+}
+
+.navBar.menuContrastOpen .homeNavLink:hover,
+.navBar.menuContrastOpen a:hover,
+.navBar.menuContrastOpen button.homeNavLink:hover,
+.navBar.menuContrastOpen span.menu-trigger:hover {
+  color: rgb(220, 220, 220);
+}
+
+.navBar.menuContrastOpen a:focus-visible,
+.navBar.menuContrastOpen .homeNavLink:focus-visible,
+.navBar.menuContrastOpen button.homeNavLink:focus-visible,
+.navBar.menuContrastOpen span.menu-trigger:focus-visible {
+  outline-color: #fff;
+}
+
+.navBar.menuContrastOpen img {
+  filter: brightness(0) invert(1);
+}
+
+.navBar.menuContrastOpen .menuOverlay.pageOverlay {
+  background-color: #5f1b19;
+}
+
 .mobileNavContainer, .mobileNavLinks, .homeNavLink {
   position: relative;
   z-index: 12; /* Ensure menu and logo render above overlay */

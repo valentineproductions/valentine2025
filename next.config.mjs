@@ -34,6 +34,26 @@ export const nextConfig = {
           destination: '/information/:path*',
           permanent: true,
         },
+        {
+          source: '/directors/cooper-gun-davis',
+          destination: '/directors/cooper-gunn-davis',
+          permanent: true,
+        },
+        {
+          source: '/directors/cooper-gun-davis/:path*',
+          destination: '/directors/cooper-gunn-davis/:path*',
+          permanent: true,
+        },
+        {
+          source: '/directors/ethan-mcclean',
+          destination: '/directors/ethan-mclean',
+          permanent: true,
+        },
+        {
+          source: '/directors/ethan-mcclean/:path*',
+          destination: '/directors/ethan-mclean/:path*',
+          permanent: true,
+        },
       ];
     },
   };

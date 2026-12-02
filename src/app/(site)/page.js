@@ -25,8 +25,29 @@ export default function Home() {
     return <div>Home Page Not Found</div>;
   }
 
+  const logoUrl =
+    homePageData?.companyLogo?.asset?.url ||
+    homePageData?.logoSlogan ||
+    'https://valentine.global/og-image.png';
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Valentine Global',
+    url: 'https://valentine.global/',
+    logo: logoUrl,
+    email: 'hello@valentine.global',
+    sameAs: [
+      'https://www.instagram.com/valentine.global',
+      'https://www.linkedin.com/company/valentine-global',
+    ],
+  };
+
   return (
     <div className="homePage">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
       <div className="container">
 
         {homePageData.homeFrame?.asset?.url && (

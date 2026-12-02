@@ -410,6 +410,12 @@
   }
 }
 
+@media (max-width: 575px) {
+  .hideOnMobile {
+    display: none;
+  }
+}
+
 /* Tablet/desktop: wire height from .inner --contact-panel-locked-h; <768: grow with text, min 480px when it fits */
 @media (max-width: 767px) {
   .panel {

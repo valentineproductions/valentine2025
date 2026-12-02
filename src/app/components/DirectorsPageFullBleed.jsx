@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { useDirectorSwipeEnabled } from '@/app/lib/useDirectorSwipeEnabled';
+import { directorPath } from '@/app/lib/directorSlugs';
 import { getDirectorPageClipUrl } from '@/app/lib/simianProfileVideo';
 import styles from './DirectorsPageFullBleed.module.css';
 
@@ -147,7 +148,7 @@ export default function DirectorsPageFullBleed({ directors }) {
               ref={(el) => {
                 nameLinkRefs.current[index] = el;
               }}
-              href={`/directors/${director.slug}`}
+              href={directorPath(director.slug)}
               className={`${styles.nameLink} ${isActive ? styles.nameLinkActive : ''} ${styles.nameLinkAnimate}`}
               style={{ '--name-delay': `${index * 80}ms` }}
               aria-current={isActive ? 'true' : undefined}
