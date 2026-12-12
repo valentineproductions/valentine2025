@@ -71,6 +71,14 @@ const page = {
         description: 'This is the title of the navigation.',
       },
       {
+        name: 'pageVisible',
+        title: 'Page visible',
+        type: 'boolean',
+        initialValue: true,
+        description:
+          'When off, this page is removed from the navigation and opening its URL shows Page Not Found. For Directors, that also includes every director profile and project page.',
+      },
+      {
         name: 'indexTitle',
         title: 'Index Title',
         type: 'string',

@@ -4,11 +4,20 @@ import { canonicalDirectorSlug } from './lib/directorSlugs';
 
 export const revalidate = 300;
 
+function pageIsVisible(entries, slug) {
+  const match = (entries || []).find((page) => page?.slug === slug);
+  return match?.pageVisible !== false;
+}
+
 export default async function sitemap() {
   const data = await getSitemapEntries();
-  const paths = ['/', '/work', '/directors', '/information', '/careers'];
+  const workVisible = pageIsVisible(data?.pageVisibility, 'work');
+  const directorsVisible = pageIsVisible(data?.pageVisibility, 'directors');
+  const paths = ['/', '/information', '/careers'];
+  if (workVisible) paths.push('/work');
+  if (directorsVisible) paths.push('/directors');
 
-  const directors = Array.isArray(data?.directors) ? data.directors : [];
+  const directors = directorsVisible && Array.isArray(data?.directors) ? data.directors : [];
   directors.forEach((director) => {
     const slug = canonicalDirectorSlug(director?.slug);
     if (!slug) return;

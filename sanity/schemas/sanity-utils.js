@@ -430,9 +430,21 @@ export async function getJobPostingBySlug(slug) {
   );
 }
 
+export async function isPageVisible(slug) {
+  const page = await createClient(clientConfig).fetch(
+    groq`*[_type == "page" && slug.current == $slug][0]{ pageVisible }`,
+    { slug }
+  );
+  return page?.pageVisible !== false;
+}
+
 export async function getSitemapEntries() {
   return createClient(clientConfig).fetch(
     groq`{
+      "pageVisibility": *[_type == "page" && slug.current in ["work", "directors"]]{
+        "slug": slug.current,
+        pageVisible
+      },
       "directors": *[_type == "teamMember" && defined(slug.current)]{
         "slug": slug.current,
         "projects": profileProjects[defined(slug.current)].slug.current
@@ -463,6 +475,7 @@ export async function getLegalBySlug(slug) {
           _id,
           _createdAt,
           navTitle,
+          pageVisible,
           indexTitle,
           pageTitle,
           "slug": slug.current,

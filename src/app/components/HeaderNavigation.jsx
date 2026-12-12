@@ -137,7 +137,7 @@ export default function HeaderNavigation() { // Default empty array
         <>
             {slugLinks.map((slug) => {
                 const page = pages.find((p) => p.slug === slug);
-                return page ? (
+                return page && page.pageVisible !== false ? (
                     <Link key={page._id} href={toHref(page.slug)} onClick={onItemClick}>
                         {pathNorm(pathname) === toHref(page.slug) ? <b>{page.navTitle}</b> : page.navTitle}
                     </Link>

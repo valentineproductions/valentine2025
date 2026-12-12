@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getLegalBySlug } from '../../../../sanity/schemas/sanity-utils';
+import { getLegalBySlug, isPageVisible } from '../../../../sanity/schemas/sanity-utils';
 import {
   pageMetadata,
   textFromBlocks,
@@ -48,6 +48,7 @@ export async function generateMetadata({ params }) {
 export default async function Page({ params }) {
   const { slug } = await params;
   if (slug === 'work' || slug === 'directors') {
+    if (!(await isPageVisible(slug))) notFound();
     return <SlugPageClient />;
   }
   const legal = await getLegalBySlug(slug);
